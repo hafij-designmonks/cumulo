@@ -1,0 +1,188 @@
+/* CUMULO · The Descent (DRIBB-1332). One fixed 1440 x 900 stage scaled to the window; Luxury Places' type (Poppins), measured live. */
+:root{--s:1;--vx:0px;--vy:0px;--vw:1440px;--vh:900px;--navy:#8E6A3C;--gold:#9A7444;--gold-l:#D9BC8C;--night:#0A0D14;--paper:#F0F0F0;--grey:#909090;--glow:#D69161;--c:none;--ch:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:#000;font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit;background:none;border:0;outline:0;border-radius:0}
+button{cursor:pointer}
+#spacer{width:1px}
+
+/* stage */
+.stage{position:fixed;left:50%;top:50%;width:1440px;height:900px;margin:-450px 0 0 -720px;transform:scale(var(--s));pointer-events:none}
+.stage>*{position:absolute}
+.full{position:absolute;left:var(--vx);top:var(--vy);width:var(--vw);height:var(--vh)}
+.sc{left:0;top:0;width:1440px;height:900px;display:none}.sc.on{display:block}
+.msc{left:var(--vx);width:var(--vw)}
+.msc>.in{position:absolute;left:calc(-1 * var(--vx));width:1440px;height:900px}
+.msc.bt{top:calc(var(--vy) - 400px);height:calc(var(--vh) + 400px)}.msc.bt>.in{top:calc(400px - var(--vy))}
+.msc.tp{top:var(--vy);height:calc(var(--vh) + 400px)}.msc.tp>.in{top:calc(-1 * var(--vy))}
+.msc.fl{top:var(--vy);height:var(--vh)}.msc.fl>.in{top:calc(-1 * var(--vy))}
+.sc [style^="left:"],.sc [style*=";left:"],.ab,.fg [style^="left:"]{position:absolute}
+.sc img,.sc canvas,.fg img{display:block;user-select:none;-webkit-user-drag:none}
+.sc a,.sc button,.sc input,.sc select,.bp,.bs,.oc,.nv a{pointer-events:auto}
+#fx{left:0;top:0;width:1440px;height:900px;z-index:20}
+.fg{position:absolute;left:0;top:0;width:1440px;height:900px;display:none}.fg.on{display:block}
+#nav{z-index:30}
+#grain{z-index:40;pointer-events:none;opacity:.045;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.grain2{pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 -.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* a cloud: a thin veil, its shape and density from a soft noise texture used as a mask; what lies under it is blurred like frosted
+   glass and tinted to the section's light */
+.vl{position:absolute;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;will-change:transform;pointer-events:none}
+
+/* Luxury Places, measured live at 1440 px. Every value below is theirs. */
+.d68{font-size:68px;line-height:74.8px;font-weight:200;letter-spacing:1.36px;text-transform:uppercase;white-space:nowrap}
+.d56{font-size:56px;line-height:61.6px;font-weight:200;letter-spacing:1.12px;text-transform:uppercase;white-space:nowrap}
+.t32{font-size:32px;line-height:35.2px;font-weight:300;letter-spacing:.64px;text-transform:uppercase}
+.t20{font-size:20px;line-height:22px;font-weight:400}
+.b16{font-size:16px;line-height:24px;font-weight:400}
+.loc{font-size:16px;line-height:17.6px;font-weight:400;color:#909090}
+.b14{font-size:14px;line-height:19.6px;font-weight:400;color:rgba(0,0,0,.5)}
+.b14s{font-size:14px;line-height:19.6px;font-weight:500}
+.meta{font-size:14px;line-height:19.6px;font-weight:400;text-transform:uppercase;color:#909090;white-space:nowrap}
+.l12{font-size:12px;line-height:19.92px;font-weight:400;text-transform:uppercase;white-space:nowrap}
+.wt{color:#fff}.b14.wt{color:rgba(255,255,255,.72)}
+.stars{letter-spacing:4px;font-size:13px}
+/* lines rise from a mask */
+.mk{overflow:hidden;white-space:nowrap}
+.mk>.ln{position:relative;display:block;will-change:transform}
+
+/* the button: navy, its top edge cut into the three sailcloth peaks of the mark with the canvas sagging between them. On hover the
+   peaks rise, as if the poles go up, and the arrow moves on. White on dark sections. */
+.bp{display:inline-flex;align-items:center;gap:10px;height:45px;padding:10px 18px 0;background:linear-gradient(180deg,#BD9762 0%,#A9834D 100%);color:#fff;font-size:12px;line-height:17px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;clip-path:var(--c);transition:clip-path .55s cubic-bezier(.3,1.45,.4,1),background-color .35s,color .35s;cursor:pointer}
+.bp:hover{clip-path:var(--ch);background:linear-gradient(180deg,#C7A16C 0%,#B38D57 100%)}
+.bp.wh{background:linear-gradient(180deg,#E9D5AD 0%,#DCC293 100%);color:#2A1F10}.bp.wh:hover{background:linear-gradient(180deg,#EEDCB8 0%,#E2C99D 100%)}
+
+/* navbar: 16 px side margins, 24 px from the top, 12 px caps links, the mark and the spaced wordmark centred */
+.nv{left:calc(var(--vx) + 16px);width:calc(var(--vw) - 32px);top:calc(var(--vy) + 24px);height:48px;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;line-height:19.92px;text-transform:uppercase;color:#000;transition:color .45s}
+.nv.lt{color:#fff}
+.nv .l,.nv .r{display:flex;gap:19px;align-items:center}
+.nv a{position:relative}
+.nv .l a::after,.nv .r>a:not(.bp):not(.bs)::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.nv .l a:hover::after,.nv .r>a:not(.bp):not(.bs):hover::after{transform:scaleX(1);transform-origin:left}
+.nv .c{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px}
+.nv .c b{font-weight:300;font-size:13px;letter-spacing:.42em;padding-left:.42em;line-height:16px}
+.nv .r .bp{margin-top:-12px}
+/* the secondary button (the nav's): plain, a hairline frame in the nav's own colour that fills on hover */
+.bs{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 15px;border:1px solid currentColor;border-radius:2.08px;font-size:12px;line-height:17px;font-weight:400;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:background-color .35s,color .35s,border-color .35s;cursor:pointer}
+.nv.lt .bs{border-color:rgba(255,255,255,.6)}.nv.lt .bs:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.nv:not(.lt) .bs{border-color:rgba(0,0,0,.28)}.nv:not(.lt) .bs:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.nv .r .bs{margin-top:-8px}
+
+/* small parts */
+.rule{height:1px;background:rgba(0,0,0,.08)}
+.card{background:var(--paper);border-radius:2.08px}
+.row{display:flex;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:10px 12px;border-radius:2.08px;font-size:12px;line-height:17px;text-transform:uppercase;border:1px solid rgba(0,0,0,.08);background:#fff;color:#000;white-space:nowrap;user-select:none;transition:background-color .3s,color .3s,border-color .3s}
+.chip:hover{border-color:rgba(0,0,0,.3)}.chip.on{background:#000;color:#fff;border-color:#000}
+.step{display:inline-flex;align-items:center;justify-content:center;width:39px;height:39px;border-radius:2.08px;border:1px solid rgba(0,0,0,.08);background:#fff;font:300 20px/1 Poppins;user-select:none;transition:border-color .3s}
+.step:hover{border-color:rgba(0,0,0,.35)}
+.tg{display:inline-flex;align-items:center;padding:6px 10px;border-radius:2.08px;font-size:12px;line-height:17px;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;opacity:.55;transition:opacity .3s}
+.tg.on{opacity:1}
+.ul{position:relative}.ul::after{content:'';position:absolute;left:0;right:0;bottom:1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.ul:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* 03 occasion cards */
+.oc .ocimg{backface-visibility:hidden;transform:translateZ(0)}   /* round 10k: no hover zoom: the photo never grows or shrinks under the pointer */
+/* round 10: the card's button is a small secondary that fades up on hover, with no overshoot (the peak's bounce read as a shake) */
+.ocb{opacity:0;transform:translate3d(0,6px,0);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),background-color .35s,color .35s,border-color .35s}
+.oc:hover .ocb{opacity:1;transform:translate3d(0,0,0)}
+.ob{transition:opacity .45s ease}
+
+/* 04 planner: the outline draws itself the first time, then tables come in from left to right */
+#pbox svg{transition:opacity .3s}
+#pbox svg .ol{stroke-dasharray:1;stroke-dashoffset:1}
+#pbox.drawn svg .ol{animation:olDraw 1.6s cubic-bezier(.6,0,.2,1) forwards}
+#pbox.drawn svg.q .ol{animation:none;stroke-dashoffset:0}
+#pbox svg .it{opacity:0}
+#pbox.drawn svg .it{animation:itIn .5s ease forwards}
+#pbox.drawn svg:not(.q) .it{animation-delay:calc(var(--d, 0ms) + 900ms)}
+@keyframes olDraw{to{stroke-dashoffset:0}}
+@keyframes itIn{to{opacity:1}}
+
+/* 05 venues */
+.ct{color:rgba(0,0,0,.4);transition:color .3s}.ct.on{color:#000}
+
+/* 06 the quote: the words come one by one, the photos open sideways in the line */
+#qrows .w{opacity:.14;transition:opacity .28s ease}
+#qrows .w.ph{opacity:1;clip-path:inset(0 100% 0 0 round 2.08px);transition:clip-path .45s cubic-bezier(.2,.7,.2,1)}
+#qrows.on .w{opacity:1}#qrows.on .w.ph{clip-path:inset(0 0 0 0 round 2.08px)}
+#qrows.rs .w{transition:none!important}
+.qa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:2.08px;background:rgba(255,255,255,.1);color:#fff;transition:background-color .35s}
+.qa:hover{background:rgba(255,255,255,.2)}   /* round 10: no outline, Lucide arrows */
+
+/* 07 the enquiry: a sentence with real fields */
+.frw{display:flex;justify-content:center;align-items:baseline;gap:14px;white-space:nowrap}
+.fi{display:inline-block;padding:0 6px 6px;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;text-align:center;font:300 24px/30px Poppins;letter-spacing:.48px;text-transform:uppercase;transition:border-color .3s}
+.fi::placeholder{color:rgba(255,255,255,.4)}.fi:focus{border-color:#fff}.fi.fill{border-color:rgba(255,255,255,.7)}.fi.err{border-color:var(--glow)}
+select.fi{appearance:none;-webkit-appearance:none;cursor:pointer;text-align-last:center;padding-right:26px}
+select.fi option{color:#000;text-transform:none}
+.sel{position:relative;display:inline-block}.sel .chev{position:absolute;right:4px;top:5px;color:rgba(255,255,255,.8);pointer-events:none;display:flex}
+
+/* loader */
+#load{z-index:50;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:auto}
+#load .lw{display:flex;flex-direction:column;align-items:center;gap:6px;color:#000}
+#load .lw b{font-weight:300;font-size:18px;letter-spacing:.42em;padding-left:.42em}
+#load .l12{color:var(--grey)}
+/* backgrounds of the folding scenes reach into their cloud-shaped edge, so the edge is all sky and no seam */
+.msc.bt .full.ext{top:calc(var(--vy) - 420px);height:calc(var(--vh) + 420px)}
+.msc.tp .full.ext{height:calc(var(--vh) + 420px)}
+
+/* 01 the hero calculator: one panel of smoked glass over the photo; its outer stroke is barely there */
+.gA{border-radius:2.08px;overflow:hidden;color:#fff}
+.gA .bg{position:absolute;inset:0;background:rgba(9,12,18,.78);-webkit-backdrop-filter:blur(28px) saturate(1.05);backdrop-filter:blur(28px) saturate(1.05)}
+.gA .sh{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 38%,rgba(0,0,0,.12) 100%)}
+.gA .gr{position:absolute;inset:0;opacity:.08}
+.gA .ln1{position:absolute;inset:0;border:1px solid rgba(255,255,255,.06);border-radius:2.08px;pointer-events:none}
+.cq{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:2.08px;border:1px solid rgba(255,255,255,.28);font:300 16px/1 Poppins;color:#fff;user-select:none;transition:background-color .3s,border-color .3s}
+.cq:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
+.ctk{position:absolute;bottom:0;width:1px;background:rgba(255,255,255,.5)}.ctk.mj{background:rgba(255,255,255,.85)}.ctk.on{bottom:auto;background:#fff}
+.cu2{color:#fff;opacity:.55;transition:opacity .3s}.cu2.on,.cu2:hover{opacity:1}
+
+/* fog folds, after stillform.homes (2026-12-12) */
+.fogf{position:absolute;left:var(--vx);top:0;width:var(--vw);height:0;pointer-events:none;visibility:hidden}
+.fgl{position:absolute;left:0;top:0;width:100%;opacity:0;will-change:transform,opacity}
+.fgl img{display:block;width:100%;height:auto}
+.fgl i{display:block;width:100%;height:2400px;margin-top:-1px}
+
+/* testimonial, after the Lenval about section (2026-12-12): one family, a big light quote set in sentence case */
+.qp{font-size:32px;line-height:40px;font-weight:300;letter-spacing:.2px;color:#fff}
+.qt{display:inline-block;will-change:transform}
+
+/* venues after santalarch.com (2026-12-13): the row of names, dim on paper, inked inside the photo column; the joined rules */
+.vt{position:absolute;left:0;top:0;font-size:56px;line-height:61.6px;font-weight:200;letter-spacing:1.12px;text-transform:uppercase;white-space:nowrap;will-change:transform}
+.vtd{color:rgba(0,0,0,.14)}.vti{color:#000}
+.vgl{width:1px;background:rgba(0,0,0,.09)}.vgh{height:1px;background:rgba(0,0,0,.09)}
+
+/* planner (2026-12-13): a larger lead, small controls so the result reads first */
+.b18{font-size:18px;line-height:26px;font-weight:300;color:rgba(0,0,0,.72)}
+/* planner controls, quiet (2026-12-13): hairline chips, the chosen one outlined in ink, never a black fill */
+#s-plan .chip{height:22px;padding:0 8px;font-size:10px;line-height:22px;letter-spacing:.04em;background:transparent;border-color:rgba(0,0,0,.1);color:rgba(0,0,0,.55)}
+#s-plan .chip:hover{border-color:rgba(0,0,0,.3);color:#000}
+#s-plan .chip.on{background:#fff;border-color:rgba(0,0,0,.75);color:#000}
+#s-plan .row{gap:4px}
+#s-plan .step{position:absolute;width:22px;height:22px;font-size:13px;background:transparent;border-color:rgba(0,0,0,.12)}
+#s-plan .pnum{position:absolute;font-size:18px;line-height:22px;font-weight:300}
+#s-plan .pres{position:absolute;font-size:24px;line-height:28px;font-weight:300;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+/* round 8: the planner's live sentence (?pv=B): grey words, the plan's own values inked */
+/* round 8: the venue's story, larger and longer */
+.vdesc{font-size:24px;line-height:31px;font-weight:300;color:rgba(0,0,0,.86);white-space:normal}
+/* round 8: the footer's fog bank, a little wider than the window so its sideways drift never shows an edge */
+#fbank .fgl{left:-3%;width:106%}
+/* round 9: real content in the scenes can be picked and hovered; the layers between stay see-through */
+.sc.on .pk{pointer-events:auto}
+
+/* round 10: the small secondary button (cards, the hero card): a hairline frame that fills on hover; 'wt' on dark */
+.bs.sm{height:32px;padding:0 14px;gap:8px;border-color:rgba(0,0,0,.28);color:#000}
+.bs.sm:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.bs.sm.wt{border-color:rgba(255,255,255,.55);color:#fff}
+.bs.sm.wt:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.lu{display:block;flex:none}
+/* round 10: the hero card's two values */
+.cnum{font-size:32px;line-height:36px;font-weight:200;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+/* round 10: the enquiry's fields, one step under the heading */
+.t24{font-size:24px;line-height:30px;font-weight:300;letter-spacing:.48px;text-transform:uppercase}
+
+/* round 10n: gold for luxury: the headings are deep gold on paper and light gold on night; the buttons are a warm gold */
+.d68,.d56,.vt{color:var(--gold)}
+.d68.wt,.d56.wt{color:var(--gold-l)}
+.d68.hl{color:#fff}   /* round 10o: the hero heading is white on the aerial photo */
